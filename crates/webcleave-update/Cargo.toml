@@ -1,6 +1,6 @@
 [package]
 name = "webcleave-update"
-version = "1.0.0"
+version = "1.0.1"
 authors = ["Makai Maetani"]
 repository = "https://github.com/Makai-Maetani/WebCleave"
 edition = "2021"

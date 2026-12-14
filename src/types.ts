@@ -89,6 +89,13 @@ export interface InstalledPack {
   size_bytes: number;
 }
 
+/** How this copy of WebCleave was installed, which decides what "uninstall" means. */
+export type InstallInfo =
+  | { kind: "deb"; package: string }
+  | { kind: "app_image"; path: string }
+  | { kind: "windows_installer"; uninstaller: string }
+  | { kind: "portable" };
+
 export interface AppSize {
   app_bytes: number;
   packs_bytes: number;
@@ -128,7 +135,7 @@ export interface DownloadProgress {
 }
 
 export type Screen = "home" | "queue" | "converting" | "done";
-export type SettingsTab = "general" | "formats" | "online" | "about";
+export type SettingsTab = "general" | "formats" | "online" | "uninstall" | "about";
 
 export type OnlineState =
   | { phase: "offline" }

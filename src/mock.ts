@@ -2,7 +2,7 @@
 // and open http://localhost:1420). Inside the real app none of this runs.
 import { defaultSettings } from "./store";
 import type {
-  AppInfo, AppSize, DonePayload, InstalledPack, DownloadProgress, FormatId, Progress, ScanResult, Settings, SourceFile, UpdateReport,
+  AppInfo, AppSize, DonePayload, InstallInfo, InstalledPack, DownloadProgress, FormatId, Progress, ScanResult, Settings, SourceFile, UpdateReport,
 } from "./types";
 
 type Handler<T> = (payload: T) => void;
@@ -16,9 +16,14 @@ export function on<T>(name: string, fn: Handler<T>): () => void {
 const emit = <T>(name: string, payload: T) => bus.get(name)?.forEach((fn) => (fn as Handler<T>)(payload));
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-export const appInfo = async (): Promise<AppInfo> => ({ version: "1.0.0", os: "browser", arch: "demo", update_source: "demo" });
+export const appInfo = async (): Promise<AppInfo> => ({ version: "1.0.1", os: "browser", arch: "demo", update_source: "demo" });
 export const installedPacks = async (): Promise<InstalledPack[]> => [];
 export const appSize = async (): Promise<AppSize> => ({ app_bytes: 8_700_000, packs_bytes: 0, total_bytes: 8_700_000, debug: false });
+export const installInfo = async (): Promise<InstallInfo> => ({ kind: "deb", package: "web-cleave" });
+export const uninstallApp = async (): Promise<void> => {
+  await wait(1200);
+  throw "Uninstalling is disabled in the browser preview.";
+};
 export const removePack = async (): Promise<void> => {};
 
 export const loadSettings = async (): Promise<Settings> => {
@@ -82,7 +87,7 @@ export const cancelConversion = (): void => {
 export const checkForUpdates = async (): Promise<UpdateReport> => {
   await wait(900);
   return {
-    current_version: "1.0.0", latest_version: "1.1.0", update_available: true, released: "2026-12-20",
+    current_version: "1.0.1", latest_version: "1.0.2", update_available: true, released: "2026-12-20",
     notes: "Faster folder scanning and a dark theme refresh.",
     asset: { url: "demo", size_bytes: 6_291_456, sha256: "0".repeat(64), file_name: "WebCleave-1.1.0-setup.exe" },
     packs: [],

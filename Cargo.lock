@@ -4446,7 +4446,7 @@ dependencies = [
 
 [[package]]
 name = "webcleave"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "serde",
  "serde_json",
@@ -4460,7 +4460,7 @@ dependencies = [
 
 [[package]]
 name = "webcleave-core"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "image",
  "rayon",
@@ -4474,7 +4474,7 @@ dependencies = [
 
 [[package]]
 name = "webcleave-update"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "semver",
  "serde",

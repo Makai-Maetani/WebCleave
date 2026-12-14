@@ -347,7 +347,7 @@ export function infoModal(): string {
 
 // ---- settings --------------------------------------------------------------
 
-const TABS: [string, string][] = [["general", "General"], ["formats", "Formats"], ["online", "Online"], ["about", "About"]];
+const TABS: [string, string][] = [["general", "General"], ["formats", "Formats"], ["online", "Online"], ["uninstall", "Uninstall"], ["about", "About"]];
 
 function settingsGeneral(): string {
   const s = state.settings;
@@ -489,6 +489,53 @@ function settingsOnline(): string {
   }
 }
 
+function settingsUninstall(): string {
+  const i = state.installInfo;
+  const u = state.uninstall;
+  if (!i) return `<div class="busy"><span class="spinner"></span>Checking how WebCleave was installed…</div>`;
+
+  if (i.kind === "portable") {
+    return `<div class="callout"><p>This copy of WebCleave isn't installed (it's a portable or development build), so there's nothing to uninstall. To remove it, delete the file or folder you ran it from.</p></div>`;
+  }
+
+  const explain =
+    i.kind === "deb"
+      ? `WebCleave was installed from a <b>.deb</b> package (<code>${esc(i.package)}</code>). Uninstalling removes the program and its menu entry. Your system will ask for your password.`
+      : i.kind === "app_image"
+        ? `This is an <b>AppImage</b>, a single file at <code>${esc(i.path)}</code>. Uninstalling deletes that file.`
+        : `WebCleave was installed with the Windows installer. This opens the Windows uninstaller and closes WebCleave. The uninstaller asks whether to delete your settings.`;
+
+  const dataBytes = state.appSize?.packs_bytes ?? 0;
+  const locked = u.stage !== "idle";
+  const checkbox =
+    i.kind === "windows_installer"
+      ? ""
+      : `<label class="check"><input type="checkbox" data-field="delete-data" ${u.deleteData ? "checked" : ""} ${locked ? "disabled" : ""}>
+         <span>Also delete my settings${dataBytes ? ` and downloaded formats (${fmtBytes(dataBytes)})` : ""}</span></label>`;
+
+  const control =
+    u.stage === "idle"
+      ? `<button class="btn btn-danger-outline" data-action="uninstall-ask">${icons.trash(18)} Uninstall WebCleave…</button>`
+      : u.stage === "confirm"
+        ? `<div class="confirm"><p><b>Uninstall WebCleave?</b> ${i.kind !== "windows_installer" && u.deleteData ? "Your settings and downloaded formats will be deleted too." : i.kind === "windows_installer" ? "WebCleave will close." : "Your settings will be kept."}</p>
+           <div class="cta-row"><button class="btn btn-danger" data-action="uninstall-go">Yes, uninstall</button><button class="btn" data-action="uninstall-cancel">Cancel</button></div></div>`
+        : `<div class="busy"><span class="spinner"></span>${i.kind === "deb" ? "Uninstalling… waiting for your password." : "Uninstalling…"}</div>`;
+
+  const libraries =
+    i.kind === "deb"
+      ? `<div class="set-group"><h3>What about the libraries?</h3>
+        <p class="muted">WebCleave uses system libraries (the web engine and window toolkit) that other programs share. Uninstalling it leaves them alone, because removing them blindly could break other apps. Your system keeps track of which ones nothing needs any more. After uninstalling, you can clean those up with:</p>
+        <div class="code-row"><code>sudo apt autoremove</code><button class="btn btn-sm" data-action="copy-text" data-text="sudo apt autoremove">Copy</button></div>
+        <p class="muted">Read the list it shows before you confirm.</p></div>`
+      : i.kind === "app_image"
+        ? `<p class="muted">An AppImage carries its own libraries, so nothing else is left behind.</p>`
+        : "";
+
+  return `
+  <div class="set-group"><h3>Uninstall</h3><p class="muted">${explain}</p>${checkbox}${control}</div>
+  ${libraries}`;
+}
+
 function settingsAbout(): string {
   const a = state.appInfo;
   return `
@@ -506,7 +553,7 @@ function settingsAbout(): string {
 export function settingsModal(): string {
   if (!state.settingsOpen) return "";
   const tab = state.settingsTab;
-  const body = { general: settingsGeneral, formats: settingsFormats, online: settingsOnline, about: settingsAbout }[tab]();
+  const body = { general: settingsGeneral, formats: settingsFormats, online: settingsOnline, uninstall: settingsUninstall, about: settingsAbout }[tab]();
   return `
   <div class="scrim ${fresh.settings ? "is-new" : ""}" data-action="close-settings">
     <div class="modal settings ${fresh.settings ? "is-new" : ""}" role="dialog" aria-modal="true" aria-label="Settings" data-stop>

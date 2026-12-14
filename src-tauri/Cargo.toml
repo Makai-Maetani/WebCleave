@@ -1,6 +1,6 @@
 [package]
 name = "webcleave"
-version = "1.0.0"
+version = "1.0.1"
 authors = ["Makai Maetani"]
 repository = "https://github.com/Makai-Maetani/WebCleave"
 description = "A tiny, offline image converter."

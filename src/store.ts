@@ -1,5 +1,5 @@
 import type {
-  AppInfo, AppSize, DonePayload, FormatId, InstalledPack, OnlineState, Progress, Screen, Settings, SettingsTab, SourceFile,
+  AppInfo, AppSize, DonePayload, FormatId, InstallInfo, InstalledPack, OnlineState, Progress, Screen, Settings, SettingsTab, SourceFile,
 } from "./types";
 
 export const defaultSettings: Settings = {
@@ -32,6 +32,8 @@ export interface State {
   appInfo: AppInfo | null;
   installedPacks: InstalledPack[];
   appSize: AppSize | null;
+  installInfo: InstallInfo | null;
+  uninstall: { stage: "idle" | "confirm" | "working"; deleteData: boolean };
   toast: { text: string; id: number } | null;
 }
 
@@ -52,6 +54,8 @@ export const state: State = {
   appInfo: null,
   installedPacks: [],
   appSize: null,
+  installInfo: null,
+  uninstall: { stage: "idle", deleteData: false },
   toast: null,
 };
 

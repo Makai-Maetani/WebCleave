@@ -91,6 +91,10 @@ const actions: Record<string, (el: HTMLElement, e: Event) => void> = {
   "cancel-download": a.cancelDownload,
   "reveal-download": () => void a.revealDownload(),
   "open-link": (el) => void api.openLink(el.dataset.url!),
+  "uninstall-ask": a.askUninstall,
+  "uninstall-cancel": a.cancelUninstall,
+  "uninstall-go": () => void a.runUninstall(),
+  "copy-text": (el) => void a.copyText(el.dataset.text!),
   "remove-pack": (el) => void a.removePack(el.dataset.id!),
   "set-bg": (el) => {
     const color = el.dataset.color!;
@@ -130,6 +134,9 @@ const fields: Record<string, Field> = {
   collision: (el) => a.updateSettings({ collision: el.value as "rename" | "skip" | "overwrite" }, quiet),
   "folder-name": (el) => a.updateSettings({ folder_name: el.value.trim() || "converted" }, quiet),
   threads: (el) => a.updateSettings({ threads: +el.value }, quiet),
+  "delete-data": (el) => {
+    state.uninstall = { ...state.uninstall, deleteData: (el as HTMLInputElement).checked };
+  },
 };
 
 root.addEventListener("change", (e) => {

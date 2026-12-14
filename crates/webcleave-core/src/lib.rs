@@ -13,6 +13,7 @@
 pub mod convert;
 pub mod engine;
 pub mod format;
+pub mod install;
 pub mod packs;
 pub mod plan;
 pub mod scan;

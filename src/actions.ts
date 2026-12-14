@@ -67,6 +67,37 @@ export async function refreshExtras(): Promise<void> {
   }
 }
 
+export async function loadInstallInfo(): Promise<void> {
+  try {
+    set({ installInfo: await api.installInfo() });
+  } catch {
+    set({ installInfo: { kind: "portable" } });
+  }
+}
+
+export const askUninstall = (): void => set({ uninstall: { ...state.uninstall, stage: "confirm" } });
+export const cancelUninstall = (): void => set({ uninstall: { ...state.uninstall, stage: "idle" } });
+
+/** On success the app quits itself, so this only returns when something went wrong. */
+export async function runUninstall(): Promise<void> {
+  set({ uninstall: { ...state.uninstall, stage: "working" } });
+  try {
+    await api.uninstallApp(state.uninstall.deleteData);
+  } catch (e) {
+    fail(e);
+  }
+  set({ uninstall: { ...state.uninstall, stage: "idle" } });
+}
+
+export async function copyText(text: string): Promise<void> {
+  try {
+    await navigator.clipboard.writeText(text);
+    toast("Copied. Paste it into a terminal.");
+  } catch {
+    toast(`Copy failed. Run: ${text}`);
+  }
+}
+
 export async function removePack(id: string): Promise<void> {
   try {
     await api.removePack(id);
@@ -204,6 +235,7 @@ export async function openOutput(): Promise<void> {
 export function openSettings(tab: SettingsTab = "general"): void {
   set({ settingsOpen: true, settingsTab: tab });
   void refreshExtras();
+  void loadInstallInfo();
 }
 export function closeSettings(): void {
   set({ settingsOpen: false });

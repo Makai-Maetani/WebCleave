@@ -18,12 +18,31 @@ WebP, PNG and JPG into each other in bulk, with a clean interface that explains 
 
 ## Download
 
-Grab the installer for your system from the
+Get the installer for your system from the
 [Releases page](https://github.com/Makai-Maetani/WebCleave/releases) (not "Download ZIP", which is the source code).
 
-- **Windows:** run the `.exe` installer. Windows may show a "protected your PC" notice because the installer isn't code-signed yet: choose *More info* > *Run anyway*.
-- **Ubuntu/Debian:** double-click the `.deb` (about 4 MB; it installs what it needs).
-- **Other Linux:** use the `.AppImage` (about 79 MB, because it carries its own web engine). Make it executable first (right-click > Properties > Permissions > allow executing, or `chmod +x`). If it won't start, install FUSE 2 (`sudo apt install libfuse2`, or `libfuse2t64` on Ubuntu 24.04).
+| System | File | Size |
+| --- | --- | --- |
+| Windows 10 / 11 | `WebCleave-<version>-windows-x64-setup.exe` | small installer |
+| **Ubuntu / Debian / Mint (recommended on Linux)** | `WebCleave-<version>-linux-x64.deb` | **about 4 MB download, about 8 MB installed** |
+| Any other Linux | `WebCleave-<version>-linux-x64.AppImage` | about 79 MB |
+
+**The `.deb` is the truly lightweight version**: roughly 20 times smaller to download than the AppImage, because it uses the web
+engine your system already has instead of carrying its own. The AppImage works on almost any Linux without installing anything,
+and that convenience is what the extra size pays for.
+
+- **Windows:** run the `.exe`. Windows may show a "protected your PC" notice because the installer isn't code-signed yet: choose *More info* > *Run anyway*.
+- **.deb:** `sudo apt install ./WebCleave-<version>-linux-x64.deb` (the `./` matters).
+- **AppImage:** `chmod +x` it, then run it. If it won't start, install FUSE 2 (`sudo apt install libfuse2`, or `libfuse2t64` on Ubuntu 24.04).
+
+Every release also includes `README-Linux.txt` (a plain-text guide for both Linux options) and `SHA256SUMS.txt`.
+
+### Uninstalling
+
+Open **Settings > Uninstall** in the app. It removes the program the right way for how it was installed (package manager for
+the `.deb`, deleting the file for the AppImage, the Windows uninstaller on Windows) and can also delete your settings.
+System libraries such as the web engine are left alone on purpose, since other programs share them; after uninstalling a
+`.deb` you can tidy up with `sudo apt autoremove`. The Linux package is named `web-cleave`, so `sudo apt remove web-cleave` also works.
 
 ## Build it yourself
 
@@ -71,7 +90,8 @@ crates/
   webcleave-update/   The only code that touches the network: manifest check + checksum-verified download.
 src-tauri/        Thin desktop shell: window, file dialogs, events. Wires the crates to the UI.
 src/              TypeScript UI (no framework): state store, views as pure functions, one API file.
-manifest/         Example update manifest that gets hosted on GitHub.
+manifest/         The update manifest the app reads from GitHub (written by the release workflow).
+release/          Release notes template and the Linux install guide attached to every release.
 ```
 
 Decisions worth knowing about:
@@ -85,9 +105,15 @@ Decisions worth knowing about:
 
 ## Releasing
 
-1. Bump the version in `package.json`, `src-tauri/Cargo.toml`, `src-tauri/tauri.conf.json` and the two crates in `crates/`.
-2. Commit, then `git tag -a v1.0.0 -m "WebCleave 1.0.0" && git push origin v1.0.0`. The *Release* workflow builds Windows and Linux installers into a **draft** release; publish it from the Releases page.
-3. For updates to reach existing installs, edit `manifest/manifest.json`: set `latest_version`, and under `assets` add an entry per platform (`windows-x86_64`, `linux-x86_64`) with the installer's `url`, `size_bytes` and `sha256` (`sha256sum file` or `certutil -hashfile file SHA256`). Commit it to `main`.
+1. Bump the version in `package.json`, `package-lock.json`, `src-tauri/Cargo.toml`, `src-tauri/tauri.conf.json` and the two crates in `crates/`.
+2. Commit and push to `main`, then tag it: `git tag -a v1.0.1 -m "WebCleave 1.0.1" && git push origin v1.0.1`.
+3. The **Release** workflow does the rest: it builds the Windows installer and the Linux `.deb` and AppImage, names them clearly, writes
+   `SHA256SUMS.txt`, publishes the GitHub release (notes come from `release/RELEASE_NOTES.md`, the Linux guide from
+   `release/README-Linux.txt`), and commits an updated `manifest/manifest.json` so installed copies see the new version.
+
+Each installer type has its own key in the manifest (`windows-x86_64`, `linux-x86_64-deb`, `linux-x86_64-appimage`), and the app
+picks the one matching how it was installed. If the workflow can't publish, check *Settings > Actions > General > Workflow
+permissions* and allow read and write access.
 
 ## Known limits (v0.1)
 

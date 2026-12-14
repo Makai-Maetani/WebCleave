@@ -1,4 +1,5 @@
 use crate::settings::{self, Settings};
+use crate::uninstall;
 use serde::{Deserialize, Serialize};
 use std::path::PathBuf;
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
@@ -188,8 +189,18 @@ pub fn open_link(app: AppHandle, url: String) -> Result<(), String> {
 
 // ---- online (always started by a button press) -----------------------------
 
+/// Which installer in the update manifest suits this copy (e.g. `windows-x86_64`,
+/// `linux-x86_64-deb`, `linux-x86_64-appimage`), so someone who installed the .deb is
+/// never offered an AppImage.
 fn platform_key() -> String {
-    format!("{}-{}", std::env::consts::OS, std::env::consts::ARCH)
+    let arch = std::env::consts::ARCH;
+    match std::env::consts::OS {
+        "linux" => {
+            let kind = if std::env::var_os("APPIMAGE").is_some() { "appimage" } else { "deb" };
+            format!("linux-{arch}-{kind}")
+        }
+        os => format!("{os}-{arch}"),
+    }
 }
 
 #[tauri::command]
@@ -300,4 +311,33 @@ pub fn app_size(app: AppHandle) -> AppSize {
         .unwrap_or(0);
     let packs_bytes = packs_dir(&app).map(|d| webcleave_core::packs::dir_size(&d)).unwrap_or(0);
     AppSize { app_bytes, packs_bytes, total_bytes: app_bytes + packs_bytes, debug: cfg!(debug_assertions) }
+}
+
+// ---- uninstall ---------------------------------------------------------------
+
+#[tauri::command]
+pub fn install_info() -> uninstall::InstallKind {
+    uninstall::detect()
+}
+
+/// Remove WebCleave. `delete_data` also deletes its settings and downloaded formats.
+/// On success the app quits, so this only ever returns an error.
+#[tauri::command]
+pub async fn uninstall_app(app: AppHandle, delete_data: bool) -> Result<(), String> {
+    let kind = uninstall::detect();
+    let windows_uninstaller = matches!(kind, uninstall::InstallKind::WindowsInstaller { .. });
+
+    tauri::async_runtime::spawn_blocking(uninstall::run).await.map_err(|e| e.to_string())??;
+
+    // The Windows uninstaller asks about settings itself; everywhere else we handle it.
+    if delete_data && !windows_uninstaller {
+        let p = app.path();
+        let dirs: Vec<PathBuf> = [p.app_config_dir(), p.app_data_dir(), p.app_local_data_dir(), p.app_cache_dir()]
+            .into_iter()
+            .flatten()
+            .collect();
+        webcleave_core::install::remove_app_dirs(&dirs, &app.config().identifier);
+    }
+    app.exit(0);
+    Ok(())
 }

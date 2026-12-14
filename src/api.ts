@@ -6,7 +6,7 @@ import { getCurrentWebview } from "@tauri-apps/api/webview";
 import { open } from "@tauri-apps/plugin-dialog";
 import * as mock from "./mock";
 import type {
-  AppInfo, AppSize, DonePayload, InstalledPack, DownloadProgress, FormatId, PlanRequest, Progress, ScanResult, Settings, SourceFile,
+  AppInfo, AppSize, DonePayload, InstallInfo, InstalledPack, DownloadProgress, FormatId, PlanRequest, Progress, ScanResult, Settings, SourceFile,
   StartRequest, UpdateAsset, UpdateReport,
 } from "./types";
 
@@ -16,6 +16,8 @@ export const appInfo = (): Promise<AppInfo> => (inTauri ? invoke("app_info") : m
 export const installedPacks = (): Promise<InstalledPack[]> => (inTauri ? invoke("installed_packs") : mock.installedPacks());
 export const appSize = (): Promise<AppSize> => (inTauri ? invoke("app_size") : mock.appSize());
 export const removePack = (id: string): Promise<void> => (inTauri ? invoke("remove_pack", { id }) : mock.removePack());
+export const installInfo = (): Promise<InstallInfo> => (inTauri ? invoke("install_info") : mock.installInfo());
+export const uninstallApp = (deleteData: boolean): Promise<void> => (inTauri ? invoke("uninstall_app", { deleteData }) : mock.uninstallApp());
 export const launchPaths = (): Promise<string[]> => (inTauri ? invoke("launch_paths") : Promise.resolve([]));
 export const loadSettings = (): Promise<Settings> => (inTauri ? invoke("load_settings") : mock.loadSettings());
 export const saveSettings = (settings: Settings): Promise<void> =>

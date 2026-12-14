@@ -3,6 +3,7 @@
 
 mod commands;
 mod settings;
+mod uninstall;
 
 fn main() {
     tauri::Builder::default()
@@ -26,6 +27,8 @@ fn main() {
             commands::installed_packs,
             commands::remove_pack,
             commands::app_size,
+            commands::install_info,
+            commands::uninstall_app,
         ])
         .run(tauri::generate_context!())
         .expect("WebCleave failed to start");
