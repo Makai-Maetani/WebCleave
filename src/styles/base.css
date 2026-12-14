@@ -1,0 +1,140 @@
+@font-face {
+  font-family: "Figtree";
+  src: url("./figtree-latin-wght-normal.woff2") format("woff2-variations");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --bg: #f2f4f8;
+  --surface: #ffffff;
+  --surface-2: #f6f7fa;
+  --ink: #101828;
+  --ink-on: #ffffff;
+  --ink-2: #475467;
+  --ink-3: #6b7685;
+  --line: #e2e6ed;
+  --line-strong: #c9d0db;
+  --focus: #2f5bea;
+  --danger: #b42318;
+  --warn-bg: #fff6e5;
+  --warn-ink: #8a4b00;
+  --ok: #0e8a6a;
+
+  /* One colour per format. They identify the format everywhere it appears. */
+  --webp: #3b6cf6;
+  --png: #0e9a77;
+  --jpeg: #e07f12;
+
+  --logo-bg: #101828;
+  --logo-fg: #f5f7fa;
+
+  --r-xl: 28px;
+  --r-lg: 18px;
+  --r-md: 12px;
+  --r-sm: 8px;
+  --font: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b0e13;
+  --surface: #141922;
+  --surface-2: #1a212c;
+  --ink: #eef1f6;
+  --ink-on: #0b0e13;
+  --ink-2: #aeb7c5;
+  --ink-3: #8591a2;
+  --line: #242c39;
+  --line-strong: #364152;
+  --focus: #7da0ff;
+  --danger: #ff8b7f;
+  --warn-bg: #2b2210;
+  --warn-ink: #f3c677;
+  --ok: #3fd0a5;
+  --webp: #7b9cff;
+  --png: #36cfa4;
+  --jpeg: #f5a347;
+  --logo-bg: #eef1f6;
+  --logo-fg: #101828;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0b0e13;
+    --surface: #141922;
+    --surface-2: #1a212c;
+    --ink: #eef1f6;
+    --ink-on: #0b0e13;
+    --ink-2: #aeb7c5;
+    --ink-3: #8591a2;
+    --line: #242c39;
+    --line-strong: #364152;
+    --focus: #7da0ff;
+    --danger: #ff8b7f;
+    --warn-bg: #2b2210;
+    --warn-ink: #f3c677;
+    --ok: #3fd0a5;
+    --webp: #7b9cff;
+    --png: #36cfa4;
+    --jpeg: #f5a347;
+    --logo-bg: #eef1f6;
+    --logo-fg: #101828;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#app { height: 100%; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em; background: var(--surface-2); padding: 1px 5px; border-radius: 5px; }
+
+h1 { font-size: 34px; line-height: 1.12; font-weight: 750; letter-spacing: -0.025em; }
+h2 { font-size: 22px; line-height: 1.2; font-weight: 700; letter-spacing: -0.015em; }
+h3 { font-size: 15px; font-weight: 700; letter-spacing: -0.005em; }
+.muted { color: var(--ink-2); }
+.center { text-align: center; }
+.mt { margin-top: 26px; }
+
+.f-webp { --c: var(--webp); }
+.f-png { --c: var(--png); }
+.f-jpeg { --c: var(--jpeg); }
+
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
+input[type="text"]:focus-visible, select:focus-visible { outline-offset: 0; }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 10px; border: 3px solid transparent; background-clip: content-box; }
+::-webkit-scrollbar-thumb:hover { background: var(--ink-3); background-clip: content-box; border: 3px solid transparent; }
+
+/* ---- layout ---- */
+.app { height: 100%; display: flex; flex-direction: column; }
+.topbar { flex: none; height: 62px; padding: 0 22px; display: flex; align-items: center; justify-content: space-between; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand-name { font-size: 19px; font-weight: 760; letter-spacing: -0.02em; }
+.topbar-right { display: flex; align-items: center; gap: 8px; }
+.stage { flex: 1; min-height: 0; display: flex; padding: 4px 22px 22px; }
+.stage > section { flex: 1; min-width: 0; min-height: 0; }
+.stage.enter > section { animation: arrive .24s ease-out both; }
+@keyframes arrive { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+}

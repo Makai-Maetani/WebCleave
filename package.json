@@ -1,0 +1,31 @@
+{
+  "name": "webcleave",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "tauri": "tauri",
+    "test": "cargo test --workspace --lib",
+    "demo:update": "node scripts/make-demo-update.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/figtree": "^5.2.0",
+    "@tauri-apps/api": "^2.0.0",
+    "@tauri-apps/plugin-dialog": "^2.0.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.0.0",
+    "typescript": "^5.6.0",
+    "vite": "^6.0.0"
+  },
+  "author": "Makai Maetani",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Makai-Maetani/WebCleave.git"
+  },
+  "license": "MIT"
+}

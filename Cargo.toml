@@ -1,0 +1,9 @@
+[workspace]
+resolver = "2"
+members = ["crates/webcleave-core", "crates/webcleave-update", "src-tauri"]
+
+[profile.release]
+opt-level = "s"      # optimise for size: this app is all about being small
+lto = true
+codegen-units = 1
+strip = true

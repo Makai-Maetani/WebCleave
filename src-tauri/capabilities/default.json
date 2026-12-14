@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "What the WebCleave window may do: talk to the Rust side, listen for events and open file pickers. Nothing else.",
+  "windows": ["main"],
+  "permissions": ["core:default", "dialog:default"]
+}
