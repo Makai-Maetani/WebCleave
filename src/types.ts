@@ -93,6 +93,8 @@ export interface AppSize {
   app_bytes: number;
   packs_bytes: number;
   total_bytes: number;
+  /** True for development builds, which are far larger than the released app. */
+  debug: boolean;
 }
 
 export interface UpdateAsset {

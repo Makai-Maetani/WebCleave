@@ -13,7 +13,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-22.04, windows-latest]
+        include:
+          - os: ubuntu-22.04
+            bundles: deb,appimage
+          - os: windows-latest
+            bundles: nsis
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -36,3 +40,4 @@ jobs:
           tagName: ${{ github.ref_name }}
           releaseName: "WebCleave ${{ github.ref_name }}"
           releaseDraft: true
+          args: --bundles ${{ matrix.bundles }}

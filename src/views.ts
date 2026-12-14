@@ -5,7 +5,7 @@ import { icons, logoMark } from "./icons";
 import {
   convertibleCount, enabledSet, formatCounts, queueFormats, state, totalSize,
 } from "./store";
-import type { FormatId, Progress, UpdateReport } from "./types";
+import type { FormatId, Progress } from "./types";
 import { AUTHOR, REPO_URL } from "./meta";
 import { clamp, esc, fmtBytes, fmtDuration, plural, shortPath } from "./util";
 
@@ -386,21 +386,6 @@ function settingsGeneral(): string {
   <button class="btn btn-sm btn-ghost" data-action="reset-settings">Restore defaults</button>`;
 }
 
-function packRows(report: UpdateReport | null): string {
-  if (!report) {
-    return `<div class="callout">
-      <p>Want more formats? WebCleave can show you what's available and how big each download is. It only connects when you ask.</p>
-      <button class="btn btn-sm" data-action="open-settings" data-tab="online">${icons.plug(16)} Go to Online</button></div>`;
-  }
-  if (!report.packs.length) return `<div class="callout"><p>No extra formats are listed yet.</p></div>`;
-  return `<ul class="rows">${report.packs
-    .map(
-      (p) => `<li class="row-item"><span class="row-main"><b>${esc(p.name)}</b><span class="muted">${esc(p.description)}</span></span>
-      <span class="row-side"><span class="size">${fmtBytes(p.size_bytes)}</span><button class="btn btn-sm" disabled>Coming soon</button></span></li>`,
-    )
-    .join("")}</ul>`;
-}
-
 function sizeCard(): string {
   const z = state.appSize;
   if (!z) return "";
@@ -411,7 +396,8 @@ function sizeCard(): string {
       <div><dt>WebCleave with WebP, PNG and JPG</dt><dd>${fmtBytes(z.app_bytes)}</dd></div>
       <div><dt>Extra formats${state.installedPacks.length ? ` (${state.installedPacks.length})` : ""}</dt><dd>${fmtBytes(z.packs_bytes)}</dd></div>
     </dl>
-  </div>`;
+  </div>
+  ${z.debug ? `<p class="muted dev-note">This is a development build, which is much larger than the released app because it isn't optimised and carries debugging data.</p>` : ""}`;
 }
 
 function settingsFormats(): string {
@@ -425,22 +411,20 @@ function settingsFormats(): string {
         <span class="built-in">Built in</span>
         <button class="switch" role="switch" aria-checked="${checked}" aria-label="${info.label} ${checked ? "on" : "off"}" data-action="toggle-format" data-format="${f}"><span></span></button></span></li>`;
   }).join("");
-  const report = "report" in state.online ? state.online.report : null;
-  const installed = state.installedPacks.length
-    ? `<h3 class="mt">Installed extras</h3><ul class="rows">${state.installedPacks
+  const extras = state.installedPacks.length
+    ? `<ul class="rows">${state.installedPacks
         .map(
           (p) => `<li class="row-item"><span class="row-main"><b>${esc(p.name)}</b><span class="muted">${esc(p.description)}</span></span>
         <span class="row-side"><span class="size">${fmtBytes(p.size_bytes)}</span><button class="btn btn-sm" data-action="remove-pack" data-id="${esc(p.id)}">Remove</button></span></li>`,
         )
         .join("")}</ul>`
-    : "";
+    : `<div class="callout"><p>No extra formats yet. As they're added they'll be listed here, ready to download, and installed ones get a Remove button.</p></div>`;
   return `
   ${sizeCard()}
   <p class="muted lead">Switch off formats you never use to keep the app simple. They're built in, so switching one back on is instant and needs no download.</p>
   <ul class="rows">${rows}</ul>
-  ${installed}
-  <h3 class="mt">More formats</h3>
-  ${packRows(report)}`;
+  <h3 class="mt">Extra formats</h3>
+  ${extras}`;
 }
 
 function settingsOnline(): string {
@@ -486,7 +470,6 @@ function settingsOnline(): string {
             }</div>`
         : `<div class="update-card ok"><div><h3>You're up to date</h3><p class="muted">WebCleave ${esc(r.current_version)} is the latest version.</p></div></div>`;
       return `${intro}${body}
-        ${r.packs.length ? `<p class="muted">${plural(r.packs.length, "extra format")} listed. <button class="link" data-action="settings-tab" data-tab="formats">See formats</button></p>` : ""}
         <button class="btn btn-sm btn-ghost" data-action="disconnect">Done</button>${advanced}`;
     }
     case "downloading": {

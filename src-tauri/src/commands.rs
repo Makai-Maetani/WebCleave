@@ -285,6 +285,8 @@ pub struct AppSize {
     /// Everything downloaded for extra formats.
     packs_bytes: u64,
     total_bytes: u64,
+    /// Development builds are unoptimised and much bigger than the released app.
+    debug: bool,
 }
 
 #[tauri::command]
@@ -297,5 +299,5 @@ pub fn app_size(app: AppHandle) -> AppSize {
         .map(|m| m.len())
         .unwrap_or(0);
     let packs_bytes = packs_dir(&app).map(|d| webcleave_core::packs::dir_size(&d)).unwrap_or(0);
-    AppSize { app_bytes, packs_bytes, total_bytes: app_bytes + packs_bytes }
+    AppSize { app_bytes, packs_bytes, total_bytes: app_bytes + packs_bytes, debug: cfg!(debug_assertions) }
 }

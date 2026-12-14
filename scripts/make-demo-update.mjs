@@ -27,11 +27,7 @@ const manifest = {
     notes: "Demo update: faster folder scanning and a refreshed dark theme.",
     assets: { "windows-x86_64": asset, "linux-x86_64": asset, "linux-aarch64": asset, "macos-aarch64": asset },
   },
-  packs: [
-    { id: "avif", name: "AVIF", description: "Very small, modern photos.", size_bytes: 3_200_000, available: false },
-    { id: "gif", name: "GIF", description: "Classic animated images.", size_bytes: 1_100_000, available: false },
-    { id: "heic", name: "HEIC", description: "Photos from iPhones.", size_bytes: 4_800_000, available: false },
-  ],
+  packs: [],
 };
 const manifestPath = resolve(dir, "manifest.json");
 writeFileSync(manifestPath, JSON.stringify(manifest, null, 2));

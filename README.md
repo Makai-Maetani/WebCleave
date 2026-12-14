@@ -22,8 +22,8 @@ Grab the installer for your system from the
 [Releases page](https://github.com/Makai-Maetani/WebCleave/releases) (not "Download ZIP", which is the source code).
 
 - **Windows:** run the `.exe` installer. Windows may show a "protected your PC" notice because the installer isn't code-signed yet: choose *More info* > *Run anyway*.
-- **Ubuntu/Debian:** double-click the `.deb` (it installs what it needs).
-- **Other Linux:** use the `.AppImage`. Make it executable first (right-click > Properties > Permissions > allow executing, or `chmod +x`). If it won't start, install FUSE 2 (`sudo apt install libfuse2`, or `libfuse2t64` on Ubuntu 24.04).
+- **Ubuntu/Debian:** double-click the `.deb` (about 4 MB; it installs what it needs).
+- **Other Linux:** use the `.AppImage` (about 79 MB, because it carries its own web engine). Make it executable first (right-click > Properties > Permissions > allow executing, or `chmod +x`). If it won't start, install FUSE 2 (`sudo apt install libfuse2`, or `libfuse2t64` on Ubuntu 24.04).
 
 ## Build it yourself
 
@@ -91,7 +91,7 @@ Decisions worth knowing about:
 
 ## Known limits (v0.1)
 
-- **Format switches hide, they don't delete.** WebP, PNG and JPG codecs are compiled in (they add only a couple of MB), so switching a format off removes it from the app but doesn't free disk space. The pack list shown after connecting (AVIF, GIF, HEIC, ...) is read from the manifest and marked *Coming soon*: true downloadable codecs need a plug-in loader, which is the next big step.
+- **Format switches hide, they don't delete.** WebP, PNG and JPG codecs are compiled in (they add only a couple of MB), so switching a format off removes it from the app but doesn't free disk space. Extra downloadable formats (AVIF, GIF, HEIC, ...) aren't available yet: the Formats tab already lists installed ones with a Remove button, but downloading codecs needs a plug-in loader, which is the next big step.
 - **Updates are downloaded and verified, not installed.** The app saves the checked installer to your Downloads folder; you run it. One-click in-place updating (Tauri's updater plugin) needs a signing key.
 - **Metadata isn't copied.** EXIF and colour profiles are dropped (rotation is applied first). Animated WebP files keep only their first frame.
 - **Unsigned installers** trigger a Windows SmartScreen warning until you get a code-signing certificate.

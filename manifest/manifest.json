@@ -6,8 +6,5 @@
     "notes": "First release.",
     "assets": {}
   },
-  "packs": [
-    { "id": "avif", "name": "AVIF", "description": "Very small, modern photos.", "size_bytes": 3200000, "available": false },
-    { "id": "gif",  "name": "GIF",  "description": "Classic animated images.",  "size_bytes": 1100000, "available": false }
-  ]
+  "packs": []
 }

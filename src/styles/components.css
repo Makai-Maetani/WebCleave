@@ -291,3 +291,5 @@ select, input[type="text"] { height: 38px; padding: 0 12px; border: 1px solid va
 .f-pack { --c: var(--ink-3); cursor: default; }
 .about .btn { margin: 4px 0; }
 .set-body > * { flex-shrink: 0; }
+
+.dev-note { font-size: 12.5px; margin-top: -10px; }

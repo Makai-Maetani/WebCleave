@@ -29,7 +29,7 @@
   "bundle": {
     "active": true,
     "targets": "all",
-    "category": "Graphics",
+    "category": "GraphicsAndDesign",
     "shortDescription": "A tiny, offline image converter",
     "longDescription": "WebCleave converts WebP, PNG and JPG images in bulk. It works fully offline.",
     "icon": [

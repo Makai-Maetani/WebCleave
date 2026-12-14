@@ -18,7 +18,7 @@ const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 export const appInfo = async (): Promise<AppInfo> => ({ version: "1.0.0", os: "browser", arch: "demo", update_source: "demo" });
 export const installedPacks = async (): Promise<InstalledPack[]> => [];
-export const appSize = async (): Promise<AppSize> => ({ app_bytes: 8_700_000, packs_bytes: 0, total_bytes: 8_700_000 });
+export const appSize = async (): Promise<AppSize> => ({ app_bytes: 8_700_000, packs_bytes: 0, total_bytes: 8_700_000, debug: false });
 export const removePack = async (): Promise<void> => {};
 
 export const loadSettings = async (): Promise<Settings> => {
@@ -85,10 +85,7 @@ export const checkForUpdates = async (): Promise<UpdateReport> => {
     current_version: "1.0.0", latest_version: "1.1.0", update_available: true, released: "2026-12-20",
     notes: "Faster folder scanning and a dark theme refresh.",
     asset: { url: "demo", size_bytes: 6_291_456, sha256: "0".repeat(64), file_name: "WebCleave-1.1.0-setup.exe" },
-    packs: [
-      { id: "avif", name: "AVIF", description: "Modern, very small photos.", size_bytes: 3_200_000, available: false },
-      { id: "gif", name: "GIF", description: "Classic animated images.", size_bytes: 1_100_000, available: false },
-    ],
+    packs: [],
   };
 };
 export const downloadUpdate = async (size: number): Promise<string> => {
